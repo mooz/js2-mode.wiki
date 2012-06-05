@@ -3,8 +3,6 @@ This page lists most of the user-visible changes.
 Popular indentation style
 -------------------------
 
-When `js2-consistent-level-indent-inner-bracket-p` is non-nil
-    
     [foo, bar, baz].forEach(function (v) {
         if (validate(v))
             process(v);
@@ -14,19 +12,7 @@ When `js2-consistent-level-indent-inner-bracket-p` is non-nil
         return validate(v);
     });
 
-When `js2-consistent-level-indent-inner-bracket-p` is nil
-(Same as the original js2-mode's indentation)
-
-    [foo, bar, baz].forEach(function (v) {
-                                if (validate(v))
-                                    process(v);
-                            });
-    
-    [a, b, c].some(function (v) {
-                       return validate(v);
-                   });
-
-Pretty multi-line variable declaration
+Pretty multiline variable declaration
 --------------------------------------
 
 In the original mode,
@@ -35,7 +21,7 @@ In the original mode,
     bar = 20,
     baz = 30;
 
-In this mode, when the value `js2-pretty-multiline-decl-indentation-p` is non-nil,
+In this mode when the value of `js2-pretty-multiline-declarations` is non-nil,
 
     var foo = 10,
         bar = 20,
@@ -98,7 +84,7 @@ Examples of output:
 * [Underscore.js](https://gist.github.com/824262)
 * [Backbone.js](https://gist.github.com/824260)
 
-No support for library-specific extension methods like `$.extend`.
+For library-specific extension methods like `$.extend` and `dojo.declare`, see [js2-imenu-extras](/mooz/js2-mode/blob/master/js2-imenu-extras.el).
 
 Undeclared/external variables highlighting
 ----------------------------------------
