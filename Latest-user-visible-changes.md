@@ -1,7 +1,38 @@
-This page lists most of the user-visible changes.
+This page lists some of the user-visible changes.
 
-Popular indentation style
--------------------------
+## 20130510
+
+### Support for JSLint global declaration
+
+See the docstring for `js2-include-jslint-globals`.
+
+## 20130216
+
+### We don't rebind `RET` anymore
+
+Because well-behaving major modes aren't supposed to do that.
+
+So pressing it won't continue a block comment, or turn a string into a concatenation.
+Pressing `M-j`, however, will.
+
+The options `js2-indent-on-enter-key` and `js2-enter-indents-newline` were also removed.
+
+To bring back the previous behavior, put this in your init file:
+
+    (eval-after-load 'js2-mode
+      '(define-key js2-mode-map (kbd "RET") 'js2-line-break))
+
+## 20120617
+
+### Support for [default](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/default_parameters) and [rest](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/rest_parameters) parameters
+
+## 20120614
+
+### Support for [for..of loops](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of)
+
+## Older changes
+
+### Popular indentation style
 
     [foo, bar, baz].forEach(function (v) {
         if (validate(v))
@@ -12,8 +43,7 @@ Popular indentation style
         return validate(v);
     });
 
-Pretty multiline variable declaration
---------------------------------------
+### Pretty multiline variable declaration
 
 In the original mode,
 
@@ -27,8 +57,7 @@ In this mode when the value of `js2-pretty-multiline-declarations` is non-nil,
         bar = 20,
         baz = 30;
 
-Abbreviated destructuring assignments
--------------------------------------
+### Abbreviated destructuring assignments
 
     let {a, b}       = {a: 10, b: 20}; // Abbreviated   (Not supported in the original mode)
     let {a: a, b: b} = {a: 10, b: 20}; // Same as above (Supported in the original mode)
@@ -38,8 +67,7 @@ Abbreviated destructuring assignments
     for (let [k, { name, age }] in Iterator(obj)) // nested
         print(k, name, age);
 
-Expression closure in property value
-------------------------------------
+### Expression closure in property value
 
     let worker = {
         get age() 20,
@@ -47,8 +75,7 @@ Expression closure in property value
         fire: function () _fire()
     };
 
-Fix for odd indentation of "else if" with no braces
----------------------------------------------------
+### Fix for odd indentation of "else if" with no braces
 
 In the original mode,
 
@@ -64,8 +91,7 @@ In this mode,
     else if (bar)
         return bar;  // fixed
 
-Imenu support for function nesting
-----------------------------------
+### Imenu support for function nesting
 
 Supports function nesting and anonymous wrappers:
 
@@ -86,8 +112,7 @@ Examples of output:
 
 For library-specific extension methods like `$.extend` and `dojo.declare`, see [js2-imenu-extras](/mooz/js2-mode/blob/master/js2-imenu-extras.el).
 
-Undeclared/external variables highlighting
-----------------------------------------
+### Undeclared/external variables highlighting
 
 Original mode highlights them only on the left side of assignments:
 
