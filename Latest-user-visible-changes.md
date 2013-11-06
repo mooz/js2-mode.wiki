@@ -1,5 +1,13 @@
 This page lists some of the user-visible changes.
 
+## 20131106
+
+Support for:
+
+* [Arrow functions](http://wiki.ecmascript.org/doku.php?id=harmony:arrow_function_syntax)
+* [Generators](http://wiki.ecmascript.org/doku.php?id=harmony:generators)
+* [Spread operator](http://wiki.ecmascript.org/doku.php?id=harmony:spread)
+
 ## 20130510
 
 ### Support for JSLint global declaration
