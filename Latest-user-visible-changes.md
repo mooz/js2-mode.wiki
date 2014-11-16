@@ -1,5 +1,14 @@
 This page lists some of the user-visible changes.
 
+## 20141115
+
+Support for:
+
+* Unicode characters in identifiers (improved).
+* [Delegating yield](http://wiki.ecmascript.org/doku.php?id=harmony:generators#delegating_yield).
+* [ES6 numeric literals](https://people.mozilla.org/~jorendorff/es6-draft.html#sec-literals-numeric-literals) (octal, binary).
+* Harmony [array and generator comprehensions](http://wingolog.org/archives/2014/03/07/es6-generator-and-array-comprehensions-in-spidermonkey).
+
 ## 20131106
 
 Support for:
